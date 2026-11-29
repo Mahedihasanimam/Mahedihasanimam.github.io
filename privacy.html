@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – NotiCatch</title><link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1A1F;--card:#172B31;--line:rgba(255,255,255,.08);--text:#F1F5F9;--muted:#9FB3BA;--teal:#2DD4BF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Manrope,system-ui,sans-serif}
+header{border-bottom:1px solid var(--line)}.wrap{max-width:800px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:inherit}.brand img{width:34px;height:34px;border-radius:9px}
+.back{color:var(--teal);text-decoration:none;font-weight:700;font-size:15px}
+h1{font-size:clamp(32px,5vw,44px);margin:48px 0 6px;letter-spacing:-.01em}.updated{color:var(--muted);margin:0 0 32px}
+article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 32px 28px;margin-bottom:56px}
+h2{font-size:20px;margin:32px 0 8px}p,li{color:#D5E2E6}ul{padding-left:20px}li{margin:6px 0}
+a{color:var(--teal);word-break:break-word}code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;font-size:.88em}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:600px){article{padding:4px 18px 20px}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="./"><img src="img/icon.png" alt="">NotiCatch</a><a class="back" href="./">← Home</a></div></header>
+<main class="wrap"><h1>Privacy Policy</h1><p class="updated">Last updated: 29 November 2026 — Effective for NotiCatch by Team Risk Made</p>
+<article>
+<h2>1. Summary</h2>
+<p>NotiCatch ("we", "our", or "the app"), developed by Team Risk Made, is a notification history and deleted message recovery utility for Android. We respect your privacy: <strong>the notifications and messages NotiCatch captures never leave your device.</strong> They are not uploaded, synced, or sent to us or anyone else. The free version shows ads served by Google AdMob; VIP subscribers see no ads. We operate no servers of our own. The app has internet access (<code>android.permission.INTERNET</code>), used only for advertising, subscription verification and update checks, as described in Section 5. No ad network ever receives your notification content.</p>
+<h2>2. Data Accessed &amp; Notification Listener Service</h2>
+<p>When you explicitly grant Notification Access (<code>android.permission.BIND_NOTIFICATION_LISTENER_SERVICE</code>) in Android settings, NotiCatch receives notification payloads posted by other apps on your device. This includes:</p>
+<ul>
+<li>Application package name and app label</li>
+<li>Notification title, text message content, and timestamp</li>
+<li>Notification category and dismissal state</li>
+<li>Media previews (attached photos or voice notes where provided in notification extras)</li>
+</ul>
+<p>NotiCatch only reads data that Android passes to the notification listener. Any data hidden or redacted by Android (e.g., sensitive lock-screen content) is not received.</p>
+<h2>3. Purpose of Processing</h2>
+<p>The collected notification data is processed solely for the following user-facing purposes:</p>
+<ul>
+<li>Providing an on-device searchable archive of missed or dismissed notifications</li>
+<li>Grouping conversation messages by contact for easy reading</li>
+<li>Recovering sender-deleted messages for your personal reference</li>
+<li>Allowing single-tap native redirection back to the originating app via Android's <code>PendingIntent</code></li>
+</ul>
+<h2>4. Storage and Data Security</h2>
+<ul>
+<li>All notification records are stored in a private local SQLite database within NotiCatch's sandboxed internal app storage.</li>
+<li>Cloud and device-to-device auto-backups (<code>android:allowBackup="false"</code>) are strictly disabled to prevent notification data from leaking to cloud storage.</li>
+<li>PIN codes are hashed using cryptographic salt iterations and secured via the Android Keystore system.</li>
+<li>Biometric authentication (fingerprint/face) utilizes Android's official <code>BiometricPrompt</code> API; biometric data is processed entirely by the device hardware and is never accessible to NotiCatch.</li>
+</ul>
+<h2>5. Internet Use and Third-Party Services</h2>
+<p>NotiCatch never transmits captured notification content. Internet access is used only for:</p>
+<ul>
+<li><strong>Advertising (free version).</strong> Ads are served by the <strong>Google Mobile Ads SDK (Google AdMob)</strong>. Google may collect your device's advertising ID (<code>com.google.android.gms.permission.AD_ID</code>), IP address, device and app information, and ad interactions in order to serve, measure and, where you allow it, personalise ads. Users in the EEA, UK, Switzerland and applicable US states are asked for their choice through Google's consent message before any ad is requested, and can change it at any time in <strong>Settings → Ad privacy choices</strong>. You can reset or delete your advertising ID in Android settings. Ads are never shown to VIP subscribers. See how Google uses data: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></li>
+<li><strong>Subscriptions (VIP).</strong> Payments are processed by <strong>Google Play Billing</strong>. Subscription status is verified through <strong>RevenueCat</strong> (RevenueCat, Inc.), which receives an anonymous app-generated user ID, purchase/receipt details, app version and basic device information (such as OS version, country/store and IP address). RevenueCat never receives notification content. See RevenueCat's privacy policy: <a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a></li>
+<li><strong>Update checks.</strong> The app asks <strong>Google Play</strong> (In-App Updates) whether a newer version exists, and may download a small public version file from <strong>GitHub</strong> (<code>raw.githubusercontent.com</code>) containing release notes. No identifiers are sent, but GitHub, like any web server, receives your IP address and standard request information.</li>
+</ul>
+<p>We do not sell, rent, or share personal data. If you deliberately use the "Export" or "Backup" features, the resulting file is passed directly to Android's system share sheet, where you control the final destination.</p>
+<h2>6. User Rights &amp; Data Deletion</h2>
+<p>You maintain absolute control over your data at all times:</p>
+<ul>
+<li><strong>Block Apps:</strong> You can exclude specific applications from being captured.</li>
+<li><strong>Delete Specific or All Data:</strong> You can delete individual notifications, clear entire chat histories, or execute "Clear All Data" directly from within the app.</li>
+<li><strong>Auto-Cleanup:</strong> You can configure automatic retention rules (e.g., 7, 15, 30, or 90 days).</li>
+<li><strong>Revoke Permissions:</strong> You can revoke Notification Access at any time via Android System Settings.</li>
+<li><strong>Complete Erasure:</strong> Uninstalling the app or clearing app storage in Android Settings instantly and permanently deletes all stored notification history.</li>
+</ul>
+<h2>7. Children's Privacy</h2>
+<p>NotiCatch is not directed toward children under the age of 13, and we do not knowingly collect information from children.</p>
+<h2>8. Changes &amp; Contact Information</h2>
+<p>If this Privacy Policy is updated, the changes will be reflected within the app.</p>
+<p>For questions, support, or privacy inquiries, contact us at:</p>
+<ul>
+<li><strong>Developer:</strong> Team Risk Made</li>
+<li><strong>Email:</strong> <a href="mailto:teamriskmade@gmail.com">teamriskmade@gmail.com</a></li>
+</ul>
+</article></main>
+<footer><div class="wrap">© 2026 Team Risk Made · <a href="mailto:teamriskmade@gmail.com">teamriskmade@gmail.com</a></div></footer>
+</body></html>
